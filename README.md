@@ -5,7 +5,7 @@
 It provides:
 
 - `semantic_view`, provided directly by the Snowflake Labs `dbt_semantic_view` dependency.
-- `cortex_agent`, backed by `CREATE OR REPLACE AGENT ... FROM SPECIFICATION`.
+- `cortex_agent`, backed by `CREATE AGENT ... FROM SPECIFICATION` on the first build and `ALTER AGENT ... MODIFY LIVE VERSION SET SPECIFICATION` after that, so the agent object (and its monitoring traces) survives rebuilds. `--full-refresh` replaces it with `CREATE OR REPLACE AGENT`.
 - `cortex_search_service`, backed by `CREATE OR REPLACE CORTEX SEARCH SERVICE`.
 - `stored_procedure`, backed by `CREATE OR REPLACE PROCEDURE` for SQL and Python models.
 - `forecast`, backed by `CREATE OR REPLACE SNOWFLAKE.ML.FORECAST`.
